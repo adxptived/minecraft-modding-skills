@@ -48,10 +48,9 @@ Download the [repository ZIP](https://github.com/adxptived/minecraft-modding-ski
 
 ## Use a skill in your project
 
-Open a session from your mod repository and mention the skill ID in your request. Include the Minecraft version, loader, and what you want the assistant to verify when you know them.
+Open a session from your mod repository and describe what you want to build, fix, or verify. Name the relevant skill from the table. Include the Minecraft version and loader if you know them.
 
-> Use `minecraft-mod-ui` to fix the recipe button's hitbox in the inventory. Check an actual click at GUI scales 2 and 4, with the recipe book open and closed.
-
-> Use `minecraft-mod-porting` to move this mod to the target Minecraft version in the issue. Then use `minecraft-mod-testing` to launch the built JAR with the matching Java and loader. Report which checks passed in game.
-
-> Use `minecraft-mod-profiling` to investigate stutter when chunks load. Compare frame times before and after the change along the same route.
+- **Build or fix a feature.** Start with `minecraft-mod-development` for gameplay, menus, inventory, configuration, or client/server behavior. Add `minecraft-mod-ui` when the work involves screens, HUDs, themes, or animation.
+- **Choose how to test it.** Use `minecraft-mod-headless` for automated checks you can run without a physical display and `minecraft-mod-testing` to exercise gameplay, UI, audio, or compatibility in the game.
+- **Support more versions and ship.** Use `minecraft-mod-porting` to review version and loader compatibility, `minecraft-mod-testing` to check the built JARs, and `minecraft-mod-release` to verify the downloads and prepare release notes.
+- **Investigate performance.** Use `minecraft-mod-profiling` for low FPS, tick delays, slow startup, or high memory use. Ask for a baseline and a repeat of the same workload after any change.
