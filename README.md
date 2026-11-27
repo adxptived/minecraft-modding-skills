@@ -1,5 +1,7 @@
 # Minecraft Modding Skills
 
+[![skills.sh installs](https://skills.sh/b/adxptived/minecraft-modding-skills)](https://skills.sh/adxptived/minecraft-modding-skills)
+
 Give your coding assistant a workflow for Minecraft Java Edition modding. Use these skills to fix a broken inventory, port a Fabric mod, measure in-game stutter, or verify the exact JAR you plan to publish.
 
 Each skill tells the assistant what to inspect in your mod project, how to run the relevant checks, and what evidence to report. The examples focus on Fabric. For other loaders, use the equivalent build and test tools for your project.
