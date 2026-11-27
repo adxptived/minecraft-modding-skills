@@ -1,39 +1,57 @@
 # Minecraft Modding Skills
 
-Seven reusable skills for developing Minecraft Java Edition mods, from debugging gameplay and porting between versions to testing packaged JARs. The workflows focus on Fabric and use the target project's game version, loader, JDK, and existing build and test tools.
+Give your coding assistant a workflow for Minecraft Java Edition modding. Use these skills to fix a broken inventory, port a Fabric mod, measure in-game stutter, or verify the exact JAR you plan to publish.
 
-## Pick a skill
+Each skill tells the assistant what to inspect in your mod project, how to run the relevant checks, and what evidence to report. The examples focus on Fabric. For other loaders, use the equivalent build and test tools for your project.
 
-| Skill | When to use it |
-| --- | --- |
-| [Development](skills/minecraft-mod-development/SKILL.md) | Implement gameplay, choose hooks and mixins, or debug inventories, configuration, and client/server state. |
-| [UI](skills/minecraft-mod-ui/SKILL.md) | Build or review screens and HUDs. Check GUI scaling, clipping, animation, and click or drag behavior. |
-| [Porting](skills/minecraft-mod-porting/SKILL.md) | Move between Minecraft versions or loaders. Check Java, Loom, mappings, mixins, and optional integrations. |
-| [Headless testing](skills/minecraft-mod-headless/SKILL.md) | Choose between JVM tests, server GameTests, mixin audits, HeadlessMc, and a graphical client on a virtual display for CI. |
-| [Runtime testing](skills/minecraft-mod-testing/SKILL.md) | Verify a feature or packaged JAR in an isolated game profile. Includes a Windows process memory recorder. |
-| [Profiling](skills/minecraft-mod-profiling/SKILL.md) | Reproduce FPS drops, tick spikes, CPU hotspots, or allocation and memory issues under a repeatable workload. |
-| [Release](skills/minecraft-mod-release/SKILL.md) | Verify version-specific JARs, source archives, SHA-256 hashes, and release assets before publication. |
+## Install with skills.sh
 
-## Use a skill
+[skills.sh](https://skills.sh/) is a directory of reusable skills. Its CLI can install this collection directly from GitHub. You need Node.js 22.20 or newer with `npx`, plus Git. See the [official CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
 
-1. Clone this repository or download its ZIP from GitHub.
-2. Copy the entire directory of each skill you want into the skill location configured by your tool. Keep `SKILL.md` alongside any `references/` and `scripts/` directories it uses.
-3. Open your mod repository and select the skill by its directory name, such as `minecraft-mod-porting`. You can also open `SKILL.md` directly and use the workflow as a checklist or supply it as task context.
-
-Example requests
-
-- Use `minecraft-mod-porting` to port this Fabric mod to another Minecraft version. Verify each target with its matching Java runtime and loader.
-- Use `minecraft-mod-headless` to add a server GameTest for item transfers. Cover full inventories and verify stack counts after a rejected transfer.
-- Use `minecraft-mod-profiling` to measure chunk rebuild stutter. Compare baseline and candidate over the same route and record frame times and allocation rates.
-- Use `minecraft-mod-release` to check that the JARs in the distribution ZIP match the builds that passed runtime testing.
-
-## Validate changes
-
-Run from the repository root with Python 3.13, the version used in CI.
+**For one mod project**, open a terminal in that project's root and run:
 
 ```sh
-python -m pip install PyYAML==6.0.3
-python tools/validate_skills.py
+npx skills add adxptived/minecraft-modding-skills
 ```
 
-GitHub Actions runs the same check on pushes and pull requests. It validates skill metadata, local Markdown links, and references to other skills. Minecraft runtime checks are run from the mod repository with its own build tools and fixtures.
+When prompted, select the skills you want and the coding assistant you use. Select all seven to install the whole collection.
+
+**For all your projects**, install to your user profile:
+
+```sh
+npx skills add adxptived/minecraft-modding-skills -g
+```
+
+**For one skill**, pass its ID from the table below. For example, install only the porting workflow:
+
+```sh
+npx skills add adxptived/minecraft-modding-skills --skill minecraft-mod-porting
+```
+
+Run `npx skills list` to check project installs or `npx skills list -g` to check global installs. To see which skills this repository offers before installing, run `npx skills add adxptived/minecraft-modding-skills --list`.
+
+### Manual installation
+
+Download the [repository ZIP](https://github.com/adxptived/minecraft-modding-skills/archive/refs/heads/main.zip) and extract it. From `skills/`, copy each skill folder you want into the project or user skill directory documented by your assistant. Keep the entire folder together so the relative paths to its references and scripts still work. You can also open any linked `SKILL.md` below and follow it as a checklist.
+
+## Which skill should I use?
+
+| Skill | Reach for it when | What it helps you verify |
+| --- | --- | --- |
+| [`minecraft-mod-development`](skills/minecraft-mod-development/SKILL.md) | You're adding a mechanic, choosing a mixin, or fixing an inventory, config, or client/server bug. | Which side owns the state, which hook fits the behavior, and what happens on retries, disconnects, or partial item transfers. |
+| [`minecraft-mod-ui`](skills/minecraft-mod-ui/SKILL.md) | You're changing a screen, HUD, tooltip, theme, or animation. | Layout at different GUI scales, clipping, and whether clicks and drags match what's drawn on screen. |
+| [`minecraft-mod-porting`](skills/minecraft-mod-porting/SKILL.md) | A Minecraft update breaks your build, mappings, mixins, or an optional integration. | The Java, loader, and dependency versions for each target and whether the built JAR loads with them. |
+| [`minecraft-mod-headless`](skills/minecraft-mod-headless/SKILL.md) | You need automated checks on a machine without a physical display. | What JVM tests, server GameTests, mixin audits, HeadlessMc, and clients on a virtual display can each verify. |
+| [`minecraft-mod-testing`](skills/minecraft-mod-testing/SKILL.md) | You need to see whether a fix or packaged JAR actually works in the game. | The exact mod version loaded, the feature exercised, and the logs or screenshots from an isolated profile. Includes a Windows memory recorder. |
+| [`minecraft-mod-profiling`](skills/minecraft-mod-profiling/SKILL.md) | Players report stutter, slow ticks, high memory use, or slow startup. | How frame times, ticks, CPU, allocations, or memory change between baseline and candidate under the same workload. |
+| [`minecraft-mod-release`](skills/minecraft-mod-release/SKILL.md) | You're preparing version-specific downloads, a source archive, or a Modrinth release. | That the final JARs have the expected metadata and that their SHA-256 hashes match the copies you tested. |
+
+## Use a skill in your project
+
+Open a session from your mod repository and mention the skill ID in your request. Include the Minecraft version, loader, and what you want the assistant to verify when you know them.
+
+> Use `minecraft-mod-ui` to fix the recipe button's hitbox in the inventory. Check an actual click at GUI scales 2 and 4, with the recipe book open and closed.
+
+> Use `minecraft-mod-porting` to move this mod to the target Minecraft version in the issue. Then use `minecraft-mod-testing` to launch the built JAR with the matching Java and loader. Report which checks passed in game.
+
+> Use `minecraft-mod-profiling` to investigate stutter when chunks load. Compare frame times before and after the change along the same route.
