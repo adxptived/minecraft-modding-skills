@@ -16,7 +16,7 @@ Each skill tells the assistant what to inspect in your mod project, how to run t
 npx skills add adxptived/minecraft-modding-skills
 ```
 
-When prompted, select the skills you want and the coding assistant you use. Select all seven to install the whole collection.
+When prompted, select the skills you want and the coding assistant you use. Select every skill to install the whole collection.
 
 **For all your projects**, install to your user profile:
 
@@ -45,6 +45,7 @@ Download the [repository ZIP](https://github.com/adxptived/minecraft-modding-ski
 | [`minecraft-mod-porting`](skills/minecraft-mod-porting/SKILL.md) | A Minecraft update breaks your build, mappings, mixins, or an optional integration. | The Java, loader, and dependency versions for each target and whether the built JAR loads with them. |
 | [`minecraft-mod-headless`](skills/minecraft-mod-headless/SKILL.md) | You need automated checks on a machine without a physical display. | What JVM tests, server GameTests, mixin audits, HeadlessMc, and clients on a virtual display can each verify. |
 | [`minecraft-mod-testing`](skills/minecraft-mod-testing/SKILL.md) | You need to see whether a fix or packaged JAR actually works in the game. | The exact mod version loaded, the feature exercised, and the logs or screenshots from an isolated profile. Includes a Windows memory recorder. |
+| [`minecraft-mod-screenshots`](skills/minecraft-mod-screenshots/SKILL.md) | You're preparing attractive in-game screenshots for Modrinth, a README, or a showcase. | Which scenes, camera angles and player skins help show the feature, and whether each final PNG captures the intended state. |
 | [`minecraft-mod-profiling`](skills/minecraft-mod-profiling/SKILL.md) | Players report stutter, slow ticks, high memory use, or slow startup. | How frame times, ticks, CPU, allocations, or memory change between baseline and candidate under the same workload. |
 | [`minecraft-mod-release`](skills/minecraft-mod-release/SKILL.md) | You're preparing version-specific downloads, a source archive, or a Modrinth release. | That the final JARs have the expected metadata and that their SHA-256 hashes match the copies you tested. |
 
@@ -54,5 +55,6 @@ Open a session from your mod repository and describe what you want to build, fix
 
 - **Build or fix a feature.** Start with `minecraft-mod-development` for gameplay, menus, inventory, configuration, or client/server behavior. Add `minecraft-mod-ui` when the work involves screens, HUDs, themes, or animation.
 - **Choose how to test it.** Use `minecraft-mod-headless` for automated checks you can run without a physical display and `minecraft-mod-testing` to exercise gameplay, UI, audio, or compatibility in the game.
+- **Show a feature in game.** Use `minecraft-mod-screenshots` to stage and capture a gallery. For example, request a lead shot of the feature in action, a readable settings shot, and matching before-and-after images.
 - **Support more versions and ship.** Use `minecraft-mod-porting` to review version and loader compatibility, `minecraft-mod-testing` to check the built JARs, and `minecraft-mod-release` to verify the downloads and prepare release notes.
 - **Investigate performance.** Use `minecraft-mod-profiling` for low FPS, tick delays, slow startup, or high memory use. Ask for a baseline and a repeat of the same workload after any change.

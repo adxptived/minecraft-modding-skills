@@ -9,6 +9,6 @@
 
 ## Modrinth and player documentation
 
-- Use genuine screenshots from the requested game screens and features. Use a repeatable world, camera, initial resolution and GUI scale. Inspect every delivered PNG for readability, unintended overlays, duplicates, cropped controls and personal account information. Prefer a curated set with feature names. Verify the image count and ZIP contents before reporting delivery.
+- For a new gallery, use `minecraft-mod-screenshots` to stage, capture and review genuine in-game PNGs. When preparing the release, verify that the selected files show the requested features and that the image count and any requested ZIP match the delivery.
 - For Markdown intended for chat copy/paste, use one fenced Markdown block when the user wants raw syntax. Keep release notes player-facing. Use the complete release inventory when the user asks for the full changelog, and preserve accurate disclosures about client/server requirements and actual network actions.
 - Match the public entry to the tested artifact and supported versions. After authorized publication download or inspect the served artifact and verify its identity. Report gallery upload separately from local gallery generation.
